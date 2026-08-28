@@ -1,0 +1,3591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Avulashetty Jagadeesh | Mechanical Engineer</title>
+
+  <meta
+    name="description"
+    content="Avulashetty Jagadeesh is a Mechanical Engineer working across CNC machining, manufacturing, mechanical design and freelance engineering projects."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #151515;
+      --muted: #66645e;
+      --paper: #f7f5ef;
+      --paper-2: #eeece3;
+      --line: rgba(21, 21, 21, 0.11);
+      --red: #ff4638;
+      --blue: #4d7df3;
+      --green: #3ca96b;
+      --yellow: #f0c84b;
+      --white: #fffdf7;
+      --dark: #171a20;
+
+      --container: min(1240px, calc(100vw - 48px));
+      --radius: 24px;
+      --nav-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .mono {
+      font-family: "DM Mono", monospace;
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       LOADER
+    ========================================================= */
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--dark);
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+
+    .loader-inner {
+      width: min(360px, 80vw);
+    }
+
+    .loader-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.65;
+    }
+
+    .loader-track {
+      height: 3px;
+      background: rgba(255,255,255,.15);
+      overflow: hidden;
+    }
+
+    .loader-progress {
+      width: 0;
+      height: 100%;
+      background: var(--red);
+    }
+
+    /* =========================================================
+       TECHNICAL BACKGROUND
+    ========================================================= */
+
+    .technical-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+      opacity: .8;
+
+      background-image:
+        linear-gradient(
+          rgba(21,21,21,.035) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(21,21,21,.035) 1px,
+          transparent 1px
+        );
+
+      background-size: 48px 48px;
+    }
+
+    .technical-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        radial-gradient(
+          circle at 12% 18%,
+          rgba(255,70,56,.08),
+          transparent 23%
+        ),
+        radial-gradient(
+          circle at 86% 22%,
+          rgba(77,125,243,.09),
+          transparent 24%
+        ),
+        radial-gradient(
+          circle at 78% 82%,
+          rgba(60,169,107,.08),
+          transparent 24%
+        );
+    }
+
+    .bg-cross {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      opacity: .25;
+    }
+
+    .bg-cross::before,
+    .bg-cross::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+    }
+
+    .bg-cross::before {
+      width: 100%;
+      height: 1px;
+      top: 50%;
+    }
+
+    .bg-cross::after {
+      height: 100%;
+      width: 1px;
+      left: 50%;
+    }
+
+    .cross-one {
+      left: 7%;
+      top: 17%;
+    }
+
+    .cross-two {
+      right: 9%;
+      top: 62%;
+    }
+
+    /* =========================================================
+       NAV
+    ========================================================= */
+
+    .nav-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    nav {
+      width: min(1120px, calc(100vw - 32px));
+      margin: auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 10px 10px 10px 18px;
+
+      background: rgba(255,253,247,.82);
+      border: 1px solid rgba(21,21,21,.09);
+      border-radius: 999px;
+
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+
+      box-shadow:
+        0 10px 35px rgba(21,21,21,.06);
+
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: white;
+
+      display: grid;
+      place-items: center;
+
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+    }
+
+    .brand-name {
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 10px 13px;
+      border-radius: 999px;
+
+      font-size: 12px;
+      font-weight: 700;
+      color: #595750;
+
+      transition:
+        background .25s ease,
+        color .25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+      background: var(--paper-2);
+    }
+
+    .nav-contact {
+      padding: 11px 17px;
+      background: var(--ink);
+      color: white;
+      border-radius: 999px;
+
+      font-size: 12px;
+      font-weight: 800;
+
+      transition:
+        transform .25s ease,
+        background .25s ease;
+    }
+
+    .nav-contact:hover {
+      transform: translateY(-2px);
+      background: var(--red);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: var(--ink);
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      padding-top: calc(var(--nav-height) + 40px);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: relative;
+      width: var(--container);
+      margin: auto;
+
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(380px, .85fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      padding: 70px 0;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 25px;
+
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #45433e;
+    }
+
+    .availability-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+
+      box-shadow:
+        0 0 0 7px rgba(60,169,107,.12);
+    }
+
+    .hero-title {
+      max-width: 820px;
+
+      font-size: clamp(64px, 9vw, 132px);
+      line-height: .84;
+      letter-spacing: -.075em;
+      font-weight: 800;
+    }
+
+    .hero-title .accent {
+      color: var(--red);
+    }
+
+    .hero-title .outline {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--ink);
+    }
+
+    .hero-sub {
+      max-width: 650px;
+      margin-top: 34px;
+
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.55;
+      color: #57554f;
+      letter-spacing: -.025em;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      position: relative;
+      overflow: hidden;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      min-height: 48px;
+      padding: 0 19px;
+
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+
+      font-size: 13px;
+      font-weight: 800;
+
+      transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease;
+    }
+
+    .button-primary {
+      background: var(--ink);
+      color: white;
+    }
+
+    .button-secondary {
+      background: rgba(255,255,255,.42);
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .hero-corner-note {
+      position: absolute;
+      right: 0;
+      top: 150px;
+
+      z-index: 4;
+
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      padding: 10px 14px;
+
+      background: var(--dark);
+      color: white;
+
+      border-radius: 999px;
+
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+
+      box-shadow: 0 18px 40px rgba(0,0,0,.13);
+    }
+
+    .hero-corner-note span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    /* =========================================================
+       THREE JS STAGE
+    ========================================================= */
+
+    .hero-machine {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+    }
+
+    #mechanicalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .machine-label {
+      position: absolute;
+      left: 4%;
+      bottom: 16%;
+
+      padding: 9px 12px;
+
+      border: 1px solid var(--line);
+      background: rgba(255,253,247,.72);
+      backdrop-filter: blur(12px);
+
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .machine-label::before {
+      content: "";
+      display: inline-block;
+
+      width: 6px;
+      height: 6px;
+      margin-right: 7px;
+
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      transform: translateX(-50%);
+
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+
+      color: #77746c;
+    }
+
+    .scroll-line {
+      width: 50px;
+      height: 1px;
+      background: var(--ink);
+      transform-origin: left;
+    }
+
+    /* =========================================================
+       SECTION BASICS
+    ========================================================= */
+
+    section {
+      position: relative;
+      padding: 130px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 60px;
+    }
+
+    .section-index {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      color: #77746c;
+      padding-top: 8px;
+    }
+
+    .section-title {
+      max-width: 900px;
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: .95;
+      letter-spacing: -.065em;
+    }
+
+    .section-title span {
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #77746c;
+      margin-bottom: 15px;
+    }
+
+    /* =========================================================
+       INTRO / ABOUT
+    ========================================================= */
+
+    .about-section {
+      background: var(--dark);
+      color: white;
+      overflow: hidden;
+    }
+
+    .about-section::before {
+      content: "MECHANICAL / CNC / DESIGN";
+      position: absolute;
+      right: -40px;
+      top: 90px;
+
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .18em;
+
+      color: rgba(255,255,255,.13);
+      transform: rotate(90deg);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 80px;
+    }
+
+    .about-big {
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+    }
+
+    .about-copy {
+      max-width: 690px;
+      color: rgba(255,255,255,.68);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .about-copy p + p {
+      margin-top: 22px;
+    }
+
+    .about-facts {
+      margin-top: 50px;
+
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+
+      border-top: 1px solid rgba(255,255,255,.13);
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .fact {
+      padding: 24px 18px;
+      border-right: 1px solid rgba(255,255,255,.13);
+    }
+
+    .fact:last-child {
+      border-right: 0;
+    }
+
+    .fact-number {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .fact-label {
+      margin-top: 6px;
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* =========================================================
+       SERVICES
+    ========================================================= */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+
+      background: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .service {
+      min-height: 250px;
+      padding: 28px;
+
+      background: var(--paper);
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      transition:
+        background .35s ease,
+        color .35s ease,
+        transform .35s ease;
+    }
+
+    .service:hover {
+      background: var(--ink);
+      color: white;
+      transform: translateY(-7px);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+
+      border: 1px solid currentColor;
+      border-radius: 50%;
+
+      display: grid;
+      place-items: center;
+
+      font-family: "DM Mono", monospace;
+      font-size: 13px;
+    }
+
+    .service h3 {
+      font-size: 21px;
+      letter-spacing: -.04em;
+      margin-top: 40px;
+    }
+
+    .service p {
+      margin-top: 8px;
+      color: #77746c;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .service:hover p {
+      color: rgba(255,255,255,.55);
+    }
+
+    /* =========================================================
+       EXPERIENCE
+    ========================================================= */
+
+    .experience {
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline {
+      position: relative;
+      border-top: 1px solid var(--ink);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr 140px;
+      gap: 30px;
+
+      padding: 35px 0;
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-date {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      color: #77746c;
+      line-height: 1.6;
+    }
+
+    .timeline-main h3 {
+      font-size: clamp(23px, 3vw, 36px);
+      letter-spacing: -.05em;
+    }
+
+    .timeline-company {
+      margin-top: 6px;
+      color: var(--red);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .timeline-main p {
+      max-width: 650px;
+      margin-top: 18px;
+      color: #66645e;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .timeline-type {
+      justify-self: end;
+      align-self: start;
+
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       PROJECTS
+    ========================================================= */
+
+    .projects-section {
+      background: #e8e5da;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .project {
+      position: relative;
+      min-height: 370px;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      overflow: hidden;
+
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .project:nth-child(even) {
+      background: #f2efe7;
+    }
+
+    .project-info {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-number {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      color: #77746c;
+    }
+
+    .project h3 {
+      max-width: 500px;
+      margin-top: 80px;
+
+      font-size: clamp(31px, 4vw, 58px);
+      line-height: .96;
+      letter-spacing: -.06em;
+    }
+
+    .project p {
+      max-width: 500px;
+      margin-top: 18px;
+
+      color: #68665f;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 22px;
+    }
+
+    .project-tag {
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+
+    .project-visual {
+      position: relative;
+      min-height: 370px;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .project-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,.08) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,.08) 1px,
+          transparent 1px
+        );
+
+      background-size: 34px 34px;
+    }
+
+    .technical-drawing {
+      position: absolute;
+      inset: 12%;
+
+      border: 1px solid rgba(255,255,255,.25);
+
+      display: grid;
+      place-items: center;
+    }
+
+    .drawing-ring {
+      width: 220px;
+      height: 220px;
+      border: 2px solid var(--red);
+      border-radius: 50%;
+
+      position: relative;
+    }
+
+    .drawing-ring::before,
+    .drawing-ring::after {
+      content: "";
+      position: absolute;
+      background: rgba(255,255,255,.35);
+    }
+
+    .drawing-ring::before {
+      width: 300px;
+      height: 1px;
+      left: -40px;
+      top: 50%;
+    }
+
+    .drawing-ring::after {
+      height: 300px;
+      width: 1px;
+      left: 50%;
+      top: -40px;
+    }
+
+    .drawing-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+
+      width: 62px;
+      height: 62px;
+
+      transform: translate(-50%, -50%);
+
+      border: 2px solid var(--blue);
+      border-radius: 50%;
+    }
+
+    .drawing-center::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .drawing-label {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+
+      color: rgba(255,255,255,.65);
+
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       SKILLS
+    ========================================================= */
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+    }
+
+    .skills-intro {
+      font-size: 29px;
+      line-height: 1.15;
+      letter-spacing: -.05em;
+    }
+
+    .skills-intro span {
+      color: #77746c;
+    }
+
+    .skill-bars {
+      display: grid;
+      gap: 24px;
+    }
+
+    .skill-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .skill-track {
+      height: 6px;
+      background: var(--paper-2);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: var(--skill);
+      background: var(--ink);
+      transform-origin: left;
+    }
+
+    /* =========================================================
+       PROCESS
+    ========================================================= */
+
+    .process-section {
+      background: var(--red);
+      color: white;
+    }
+
+    .process-section .section-index,
+    .process-section .eyebrow {
+      color: rgba(255,255,255,.58);
+    }
+
+    .process-section .section-title {
+      max-width: 850px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+
+      background: rgba(255,255,255,.35);
+      border: 1px solid rgba(255,255,255,.35);
+    }
+
+    .process-step {
+      min-height: 280px;
+      padding: 25px;
+
+      background: var(--red);
+
+      border-right: 1px solid rgba(255,255,255,.35);
+    }
+
+    .process-step:last-child {
+      border-right: 0;
+    }
+
+    .process-num {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      opacity: .6;
+    }
+
+    .process-step h3 {
+      margin-top: 85px;
+      font-size: 25px;
+      letter-spacing: -.05em;
+    }
+
+    .process-step p {
+      margin-top: 10px;
+      max-width: 220px;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       CERTIFICATIONS
+    ========================================================= */
+
+    .cert-list {
+      border-top: 1px solid var(--ink);
+    }
+
+    .cert {
+      display: grid;
+      grid-template-columns: 70px 1fr 170px;
+      gap: 30px;
+
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+
+      align-items: center;
+    }
+
+    .cert-index {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      color: #77746c;
+    }
+
+    .cert h3 {
+      font-size: 20px;
+      letter-spacing: -.03em;
+    }
+
+    .cert p {
+      margin-top: 5px;
+      color: #77746c;
+      font-size: 12px;
+    }
+
+    .cert-date {
+      justify-self: end;
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: #77746c;
+      text-align: right;
+    }
+
+    /* =========================================================
+       PEOPLE / TESTIMONIALS
+    ========================================================= */
+
+    .people-section {
+      background: var(--dark);
+      color: white;
+    }
+
+    .people-section .section-index,
+    .people-section .eyebrow {
+      color: rgba(255,255,255,.48);
+    }
+
+    .people-section .section-title span {
+      color: rgba(255,255,255,.42);
+    }
+
+    .people-intro {
+      max-width: 700px;
+      color: rgba(255,255,255,.62);
+      line-height: 1.7;
+      font-size: 15px;
+      margin-bottom: 55px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .testimonial {
+      min-height: 300px;
+
+      padding: 28px;
+
+      background: #20242b;
+      border: 1px solid rgba(255,255,255,.09);
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      transition:
+        transform .35s ease,
+        border-color .35s ease;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,255,255,.25);
+    }
+
+    .quote-mark {
+      font-size: 45px;
+      line-height: 1;
+      color: var(--red);
+    }
+
+    .testimonial blockquote {
+      margin-top: 20px;
+
+      font-size: 18px;
+      line-height: 1.45;
+      letter-spacing: -.03em;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .person-avatar {
+      width: 38px;
+      height: 38px;
+
+      border-radius: 50%;
+      background: var(--paper);
+
+      color: var(--ink);
+
+      display: grid;
+      place-items: center;
+
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+    }
+
+    .person-name {
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .person-role {
+      margin-top: 2px;
+      color: rgba(255,255,255,.42);
+      font-size: 10px;
+    }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    .contact-section {
+      min-height: 80vh;
+      display: grid;
+      align-items: center;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      gap: 70px;
+      align-items: end;
+    }
+
+    .contact-title {
+      max-width: 850px;
+
+      font-size: clamp(55px, 9vw, 125px);
+      line-height: .83;
+      letter-spacing: -.08em;
+    }
+
+    .contact-title span {
+      color: var(--red);
+    }
+
+    .contact-copy {
+      max-width: 390px;
+      color: #68665f;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .contact-links {
+      margin-top: 28px;
+
+      display: grid;
+      gap: 8px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 16px 0;
+
+      border-bottom: 1px solid var(--line);
+
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .contact-link span:last-child {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      color: #77746c;
+    }
+
+    .contact-link:hover {
+      color: var(--red);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+      padding: 30px 0;
+
+      background: var(--dark);
+      color: white;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-copy {
+      color: rgba(255,255,255,.4);
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+
+      transition: color .2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--red);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 1100px) {
+      :root {
+        --container: min(100% - 36px, 920px);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding-top: 70px;
+        padding-bottom: 10px;
+      }
+
+      .hero-machine {
+        min-height: 450px;
+      }
+
+      .hero-corner-note {
+        top: 130px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-step:nth-child(2) {
+        border-right: 0;
+      }
+
+      .process-step:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255,255,255,.35);
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial {
+        min-height: 250px;
+      }
+
+      .skills-layout,
+      .about-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --container: calc(100vw - 28px);
+      }
+
+      .nav-links,
+      .nav-contact {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      nav.mobile-open {
+        border-radius: 24px;
+        align-items: flex-start;
+      }
+
+      nav.mobile-open .nav-links {
+        display: flex;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 8px;
+
+        background: rgba(255,253,247,.96);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+      }
+
+      nav.mobile-open .nav-links a {
+        padding: 14px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 120px;
+      }
+
+      .hero-title {
+        font-size: clamp(58px, 16vw, 100px);
+      }
+
+      .hero-sub {
+        font-size: 16px;
+      }
+
+      .hero-corner-note {
+        right: 8px;
+        top: 90px;
+      }
+
+      .hero-machine {
+        min-height: 360px;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+
+      section {
+        padding: 90px 0;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 40px;
+      }
+
+      .section-title {
+        font-size: clamp(42px, 12vw, 68px);
+      }
+
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.13);
+      }
+
+      .fact:last-child {
+        border-bottom: 0;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .timeline-type {
+        justify-self: start;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+      }
+
+      .project-info {
+        min-height: 390px;
+        padding: 28px;
+      }
+
+      .project h3 {
+        margin-top: 55px;
+      }
+
+      .project-visual {
+        min-height: 310px;
+      }
+
+      .cert {
+        grid-template-columns: 42px 1fr;
+      }
+
+      .cert-date {
+        grid-column: 2;
+        justify-self: start;
+        text-align: left;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step,
+      .process-step:nth-child(2) {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.35);
+      }
+
+      .process-step:last-child {
+        border-bottom: 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name {
+        display: none;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-machine {
+        min-height: 300px;
+      }
+
+      .machine-label {
+        bottom: 5%;
+        left: 2%;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service {
+        min-height: 210px;
+      }
+
+      .project-info {
+        min-height: 420px;
+      }
+
+      .contact-layout {
+        gap: 45px;
+      }
+
+      .contact-title {
+        font-size: 20vw;
+      }
+
+      .footer-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="is-loading">
+
+  <div class="loader">
+    <div class="loader-inner">
+      <div class="loader-top">
+        <span>Jagadeesh / Engineering</span>
+        <span id="loaderPercent">0%</span>
+      </div>
+      <div class="loader-track">
+        <div class="loader-progress" id="loaderProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="technical-bg">
+    <div class="bg-cross cross-one"></div>
+    <div class="bg-cross cross-two"></div>
+  </div>
+
+  <!-- ========================================================
+       NAV
+  ========================================================= -->
+
+  <div class="nav-wrap">
+    <nav id="nav">
+
+      <a href="#home" class="brand">
+        <span class="brand-mark">AJ</span>
+        <span class="brand-name">Jagadeesh</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#people">People</a>
+      </div>
+
+      <a href="#contact" class="nav-contact magnetic">
+        Work with me
+      </a>
+
+      <button
+        class="mobile-toggle"
+        id="mobileToggle"
+        aria-label="Open navigation"
+      >
+        ☰
+      </button>
+
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ======================================================
+         HERO
+    ======================================================= -->
+
+    <section class="hero" id="home">
+
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+          <div class="availability hero-reveal">
+            <span class="availability-dot"></span>
+            Available for mechanical engineering work
+          </div>
+
+          <h1 class="hero-title">
+            I work where
+            <br>
+            <span class="accent">design</span> meets
+            <br>
+            <span class="outline">machines.</span>
+          </h1>
+
+          <p class="hero-sub hero-reveal">
+            I'm Jagadeesh, a Mechanical Engineer working across
+            CNC machining, manufacturing, mechanical design and
+            freelance engineering projects.
+          </p>
+
+          <div class="hero-actions hero-reveal">
+
+            <a
+              href="#projects"
+              class="button button-primary magnetic"
+            >
+              See the work
+              <span>↘</span>
+            </a>
+
+            <a
+              href="#contact"
+              class="button button-secondary magnetic"
+            >
+              Start a project
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="hero-machine">
+
+          <canvas id="mechanicalCanvas"></canvas>
+
+          <div class="hero-corner-note">
+            <span></span>
+            CNC / Design / Manufacturing
+          </div>
+
+          <div class="machine-label">
+            interactive mechanical study / 01
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-scroll">
+        <span>Scroll to inspect</span>
+        <span class="scroll-line"></span>
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         ABOUT
+    ======================================================= -->
+
+    <section class="about-section" id="about">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            01 / ABOUT
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              How I work
+            </div>
+
+            <h2 class="section-title">
+              Practical engineering.
+              <span>Not just drawings.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="about-layout">
+
+          <div class="about-big">
+            I like taking a problem from
+            <span style="color:var(--red)">idea</span>
+            to something that can actually be built.
+          </div>
+
+          <div class="about-copy">
+
+            <p>
+              My work sits close to the machine. I have experience with
+              CNC and VMC operations, production work, engineering drawings,
+              tool setup, dimensional inspection and mechanical project work.
+            </p>
+
+            <p>
+              Alongside industrial experience, I work independently with
+              students and clients on mechanical projects. That usually
+              starts with choosing a problem that is realistic enough to
+              build, then working through design, execution and testing.
+            </p>
+
+            <div class="about-facts">
+
+              <div class="fact">
+                <div class="fact-number counter" data-target="20">0</div>
+                <div class="fact-label">
+                  projects supported
+                </div>
+              </div>
+
+              <div class="fact">
+                <div class="fact-number counter" data-target="5">0</div>
+                <div class="fact-label">
+                  team members led
+                </div>
+              </div>
+
+              <div class="fact">
+                <div class="fact-number">2025</div>
+                <div class="fact-label">
+                  freelance since
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SERVICES
+    ======================================================= -->
+
+    <section id="services">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            02 / WORK
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              What I can help with
+            </div>
+
+            <h2 class="section-title">
+              From machine
+              <span>floor to project file.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service">
+            <div class="service-icon">01</div>
+            <div>
+              <h3>CNC Operations</h3>
+              <p>
+                CNC and VMC machining, workpiece loading,
+                tool setup and production operations.
+              </p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">02</div>
+            <div>
+              <h3>Mechanical Design</h3>
+              <p>
+                Turning an engineering problem into a practical
+                mechanical concept and build plan.
+              </p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">03</div>
+            <div>
+              <h3>Manufacturing</h3>
+              <p>
+                Production processes, workholding, tool changes,
+                inspection and quality-focused execution.
+              </p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">04</div>
+            <div>
+              <h3>Project Support</h3>
+              <p>
+                Problem selection, technical planning, prototype
+                work and project execution for students and clients.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         EXPERIENCE
+    ======================================================= -->
+
+    <section class="experience" id="experience">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            03 / EXPERIENCE
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              Where the work happened
+            </div>
+
+            <h2 class="section-title">
+              Hands-on work,
+              <span>close to the process.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="timeline">
+
+          <article class="timeline-item">
+
+            <div class="timeline-date">
+              JUN 2025<br>
+              PRESENT
+            </div>
+
+            <div class="timeline-main">
+
+              <h3>
+                Freelance Mechanical Engineer
+              </h3>
+
+              <div class="timeline-company">
+                Self-employed
+              </div>
+
+              <p>
+                Work with students and clients on mechanical projects,
+                from choosing feasible problem statements to planning,
+                design, execution and delivery. Supported 20+ projects
+                through technical discussions and practical project work.
+              </p>
+
+            </div>
+
+            <div class="timeline-type">
+              Freelance
+            </div>
+
+          </article>
+
+
+          <article class="timeline-item">
+
+            <div class="timeline-date">
+              JAN 2025<br>
+              MAY 2025
+            </div>
+
+            <div class="timeline-main">
+
+              <h3>
+                CNC Operator
+              </h3>
+
+              <div class="timeline-company">
+                ManPro Equipments Pvt. Ltd. / Mansole Unit
+              </div>
+
+              <p>
+                Operated CNC and VMC machines for machining and production.
+                Prepared raw materials, loaded workpieces, handled tool
+                changes and assisted with machine setup and parameter
+                adjustments. Checked finished components using vernier
+                calipers, micrometers and other measuring tools.
+              </p>
+
+            </div>
+
+            <div class="timeline-type">
+              Industry
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         PROJECTS
+    ======================================================= -->
+
+    <section class="projects-section" id="projects">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            04 / PROJECTS
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              Selected engineering work
+            </div>
+
+            <h2 class="section-title">
+              The problem first.
+              <span>Then the machine.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="project-list">
+
+          <article class="project">
+
+            <div class="project-info">
+
+              <div class="project-number">
+                PROJECT / 001
+              </div>
+
+              <div>
+
+                <h3>
+                  Air Braking System
+                  Using Exhaust Gas
+                </h3>
+
+                <p>
+                  A five-member project exploring how exhaust gas
+                  pressure could be used to operate an air braking
+                  system.
+                </p>
+
+                <div class="project-tags">
+                  <span class="project-tag">Team Lead</span>
+                  <span class="project-tag">Prototype</span>
+                  <span class="project-tag">Testing</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="project-visual">
+
+              <div class="technical-drawing">
+
+                <div class="drawing-ring">
+                  <div class="drawing-center"></div>
+                </div>
+
+                <div class="drawing-label">
+                  exhaust pressure / braking concept
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <article class="project">
+
+            <div class="project-info">
+
+              <div class="project-number">
+                PROJECT / 002
+              </div>
+
+              <div>
+
+                <h3>
+                  Freelance
+                  Project Support
+                </h3>
+
+                <p>
+                  Supporting students and clients with project
+                  selection, mechanical planning, execution and
+                  practical engineering decisions.
+                </p>
+
+                <div class="project-tags">
+                  <span class="project-tag">20+ projects</span>
+                  <span class="project-tag">Planning</span>
+                  <span class="project-tag">Mechanical</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="project-visual">
+
+              <div class="technical-drawing">
+
+                <div
+                  class="drawing-ring"
+                  style="border-color:var(--blue);"
+                >
+                  <div
+                    class="drawing-center"
+                    style="border-color:var(--yellow);"
+                  ></div>
+                </div>
+
+                <div class="drawing-label">
+                  problem / design / build
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SKILLS
+    ======================================================= -->
+
+    <section id="skills">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            05 / SKILLS
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              What I know
+            </div>
+
+            <h2 class="section-title">
+              Skills built through
+              <span>actual work.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="skills-layout">
+
+          <div class="skills-intro">
+            I care less about collecting
+            software names and more about
+            knowing <span>what to do with the tools.</span>
+          </div>
+
+          <div class="skill-bars">
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span>CNC Operations</span>
+                <span>01</span>
+              </div>
+              <div class="skill-track">
+                <div
+                  class="skill-fill"
+                  style="--skill:88%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span>CNC Turning</span>
+                <span>02</span>
+              </div>
+              <div class="skill-track">
+                <div
+                  class="skill-fill"
+                  style="--skill:84%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span>Mechanical Design</span>
+                <span>03</span>
+              </div>
+              <div class="skill-track">
+                <div
+                  class="skill-fill"
+                  style="--skill:82%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span>Manufacturing</span>
+                <span>04</span>
+              </div>
+              <div class="skill-track">
+                <div
+                  class="skill-fill"
+                  style="--skill:86%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span>Quality Inspection</span>
+                <span>05</span>
+              </div>
+              <div class="skill-track">
+                <div
+                  class="skill-fill"
+                  style="--skill:78%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span>Engineering Drawings</span>
+                <span>06</span>
+              </div>
+              <div class="skill-track">
+                <div
+                  class="skill-fill"
+                  style="--skill:80%"
+                ></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         PROCESS
+    ======================================================= -->
+
+    <section class="process-section">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            06 / PROCESS
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              How projects move
+            </div>
+
+            <h2 class="section-title">
+              No mystery.
+              <span>Just a clear process.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-step">
+            <div class="process-num">01</div>
+            <h3>Understand</h3>
+            <p>
+              Get clear on the actual problem before jumping
+              into the design.
+            </p>
+          </article>
+
+          <article class="process-step">
+            <div class="process-num">02</div>
+            <h3>Plan</h3>
+            <p>
+              Break the work into parts, materials, tools,
+              manufacturing steps and tests.
+            </p>
+          </article>
+
+          <article class="process-step">
+            <div class="process-num">03</div>
+            <h3>Build</h3>
+            <p>
+              Turn the plan into a prototype or practical
+              engineering output.
+            </p>
+          </article>
+
+          <article class="process-step">
+            <div class="process-num">04</div>
+            <h3>Test</h3>
+            <p>
+              Check dimensions, operation and whether the
+              result actually solves the original problem.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         CERTIFICATIONS
+    ======================================================= -->
+
+    <section id="certifications">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            07 / LEARNING
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              Certifications
+            </div>
+
+            <h2 class="section-title">
+              Engineering knowledge
+              <span>outside the workshop.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="cert-list">
+
+          <article class="cert">
+
+            <div class="cert-index">01</div>
+
+            <div>
+              <h3>
+                Physics of Renewable Energy Systems
+              </h3>
+              <p>
+                NPTEL / IIT Kharagpur
+              </p>
+            </div>
+
+            <div class="cert-date">
+              JUL 2024<br>
+              OCT 2024<br>
+              54%
+            </div>
+
+          </article>
+
+
+          <article class="cert">
+
+            <div class="cert-index">02</div>
+
+            <div>
+              <h3>
+                Advanced Materials and Processes
+              </h3>
+              <p>
+                NPTEL / IIT Kharagpur
+              </p>
+            </div>
+
+            <div class="cert-date">
+              JUL 2024<br>
+              OCT 2024<br>
+              57%
+            </div>
+
+          </article>
+
+
+          <article class="cert">
+
+            <div class="cert-index">03</div>
+
+            <div>
+              <h3>
+                ANSYS Workshop
+              </h3>
+              <p>
+                7-day workshop
+              </p>
+            </div>
+
+            <div class="cert-date">
+              WORKSHOP
+            </div>
+
+          </article>
+
+
+          <article class="cert">
+
+            <div class="cert-index">04</div>
+
+            <div>
+              <h3>
+                CNC Turning
+              </h3>
+              <p>
+                Capital CNC and CAD CAM Training Centre, Chennai
+              </p>
+            </div>
+
+            <div class="cert-date">
+              JUL 2020<br>
+              DEC 2020<br>
+              A1 / FIRST CLASS
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         PEOPLE
+    ======================================================= -->
+
+    <section class="people-section" id="people">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div class="section-index">
+            08 / PEOPLE
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              People I've worked with
+            </div>
+
+            <h2 class="section-title">
+              Good engineering is
+              <span>rarely solo.</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <p class="people-intro">
+          The work has involved students, project teammates and people
+          looking for practical help with mechanical projects. These
+          aren't corporate endorsements. They're short notes about
+          what working together actually looked like.
+        </p>
+
+        <div class="testimonial-grid">
+
+          <article class="testimonial">
+
+            <div>
+              <div class="quote-mark">“</div>
+
+              <blockquote>
+                Jagadeesh helped me narrow down the project idea
+                and choose something we could realistically complete.
+              </blockquote>
+            </div>
+
+            <div class="person">
+              <div class="person-avatar">P</div>
+
+              <div>
+                <div class="person-name">
+                  Project Teammate
+                </div>
+                <div class="person-role">
+                  Student project
+                </div>
+              </div>
+            </div>
+
+          </article>
+
+
+          <article class="testimonial">
+
+            <div>
+              <div class="quote-mark">“</div>
+
+              <blockquote>
+                He helped us figure out who should handle which
+                part of the project instead of everyone doing everything.
+              </blockquote>
+            </div>
+
+            <div class="person">
+              <div class="person-avatar">T</div>
+
+              <div>
+                <div class="person-name">
+                  Team Member
+                </div>
+                <div class="person-role">
+                  Mechanical project
+                </div>
+              </div>
+            </div>
+
+          </article>
+
+
+          <article class="testimonial">
+
+            <div>
+              <div class="quote-mark">“</div>
+
+              <blockquote>
+                Jagadeesh was one of the five members on the team
+                led by Jagadessh, and he was involved throughout
+                the project instead of only at the final stage.
+              </blockquote>
+            </div>
+
+            <div class="person">
+              <div class="person-avatar">J</div>
+
+              <div>
+                <div class="person-name">
+                  Project Teammate
+                </div>
+                <div class="person-role">
+                  Five-member team
+                </div>
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         CONTACT
+    ======================================================= -->
+
+    <section class="contact-section" id="contact">
+
+      <div class="container">
+
+        <div class="contact-layout">
+
+          <div>
+
+            <div class="eyebrow">
+              Have a mechanical project?
+            </div>
+
+            <h2 class="contact-title">
+              Let's make
+              <span>something.</span>
+            </h2>
+
+          </div>
+
+          <div class="contact-copy">
+
+            <p>
+              For project support, mechanical engineering work,
+              CNC-related work or a practical project discussion,
+              send Jagadeesh a message.
+            </p>
+
+            <div class="contact-links">
+
+              <!-- EMAIL ONLY OPENS WHEN CLICKED -->
+              <a
+                class="contact-link"
+                href="mailto:Jagadeesh4341@gmail.com"
+              >
+                <span>Email</span>
+                <span>Jagadeesh4341@gmail.com ↗</span>
+              </a>
+
+              <a
+                class="contact-link"
+                href="https://www.linkedin.com/in/avulashetty-jagadeesh-23b285344/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>LinkedIn</span>
+                <span>Profile ↗</span>
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ========================================================
+       FOOTER
+  ========================================================= -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+      <div class="footer-copy">
+        © 2026 Avulashetty Jagadeesh / Mechanical Engineer
+      </div>
+
+      <div class="footer-links">
+
+        <a href="mailto:Jagadeesh4341@gmail.com">
+          Email
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/avulashetty-jagadeesh-23b285344/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ========================================================
+       LIBRARIES
+  ========================================================= -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+
+  <script>
+    /* =========================================================
+       LOADER
+    ========================================================= */
+
+    const loader = document.querySelector(".loader");
+    const loaderProgress = document.querySelector("#loaderProgress");
+    const loaderPercent = document.querySelector("#loaderPercent");
+
+    let loaderValue = 0;
+
+    const loaderTimer = setInterval(() => {
+
+      loaderValue += Math.floor(Math.random() * 9) + 4;
+
+      if (loaderValue >= 100) {
+        loaderValue = 100;
+        clearInterval(loaderTimer);
+
+        gsap.to(loader, {
+          yPercent: -100,
+          duration: 1,
+          ease: "power4.inOut",
+          delay: .25,
+          onComplete: () => {
+            document.body.classList.remove("is-loading");
+            initAnimations();
+          }
+        });
+      }
+
+      loaderProgress.style.width = loaderValue + "%";
+      loaderPercent.textContent = loaderValue + "%";
+
+    }, 70);
+
+
+    /* =========================================================
+       LENIS
+    ========================================================= */
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      smoothTouch: false,
+      wheelMultiplier: .9
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+
+    /* =========================================================
+       GSAP
+    ========================================================= */
+
+    gsap.registerPlugin(ScrollTrigger);
+
+
+    function initAnimations() {
+
+      /* Hero */
+
+      gsap.from(".hero-title", {
+        y: 80,
+        opacity: 0,
+        duration: 1.15,
+        ease: "power4.out"
+      });
+
+      gsap.from(".hero-reveal", {
+        y: 30,
+        opacity: 0,
+        duration: .8,
+        stagger: .12,
+        delay: .35,
+        ease: "power3.out"
+      });
+
+      gsap.from(".hero-corner-note", {
+        scale: .7,
+        opacity: 0,
+        duration: .7,
+        delay: .7,
+        ease: "back.out(1.7)"
+      });
+
+
+      /* Sections */
+
+      gsap.utils.toArray(".section-head").forEach((head) => {
+
+        gsap.from(head, {
+          scrollTrigger: {
+            trigger: head,
+            start: "top 82%"
+          },
+
+          y: 50,
+          opacity: 0,
+          duration: .9,
+          ease: "power3.out"
+        });
+
+      });
+
+
+      /* Services */
+
+      gsap.utils.toArray(".service").forEach((item, index) => {
+
+        gsap.from(item, {
+          scrollTrigger: {
+            trigger: item,
+            start: "top 88%"
+          },
+
+          y: 50,
+          opacity: 0,
+          duration: .7,
+          delay: index * .06,
+          ease: "power3.out"
+        });
+
+      });
+
+
+      /* Timeline */
+
+      gsap.utils.toArray(".timeline-item").forEach((item, index) => {
+
+        gsap.from(item, {
+          scrollTrigger: {
+            trigger: item,
+            start: "top 85%"
+          },
+
+          x: index % 2 === 0 ? -35 : 35,
+          opacity: 0,
+          duration: .8,
+          ease: "power3.out"
+        });
+
+      });
+
+
+      /* Projects */
+
+      gsap.utils.toArray(".project").forEach((project, index) => {
+
+        gsap.from(project, {
+          scrollTrigger: {
+            trigger: project,
+            start: "top 80%"
+          },
+
+          y: 70,
+          opacity: 0,
+          duration: .9,
+          delay: index * .1,
+          ease: "power3.out"
+        });
+
+      });
+
+
+      /* Process */
+
+      gsap.utils.toArray(".process-step").forEach((step, index) => {
+
+        gsap.from(step, {
+          scrollTrigger: {
+            trigger: step,
+            start: "top 82%"
+          },
+
+          y: 60,
+          opacity: 0,
+          duration: .7,
+          delay: index * .08,
+          ease: "power3.out"
+        });
+
+      });
+
+
+      /* Certifications */
+
+      gsap.utils.toArray(".cert").forEach((cert, index) => {
+
+        gsap.from(cert, {
+          scrollTrigger: {
+            trigger: cert,
+            start: "top 87%"
+          },
+
+          x: -30,
+          opacity: 0,
+          duration: .65,
+          delay: index * .07,
+          ease: "power3.out"
+        });
+
+      });
+
+
+      /* Testimonials */
+
+      gsap.utils.toArray(".testimonial").forEach((card, index) => {
+
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%"
+          },
+
+          y: 50,
+          opacity: 0,
+          duration: .75,
+          delay: index * .1,
+          ease: "power3.out"
+        });
+
+      });
+
+
+      /* Skill bars */
+
+      gsap.utils.toArray(".skill-fill").forEach((bar) => {
+
+        gsap.fromTo(
+          bar,
+          {
+            scaleX: 0
+          },
+          {
+            scaleX: 1,
+            duration: 1.3,
+            ease: "power3.out",
+
+            scrollTrigger: {
+              trigger: bar,
+              start: "top 88%"
+            }
+          }
+        );
+
+      });
+
+
+      /* Counters */
+
+      document.querySelectorAll(".counter").forEach(counter => {
+
+        const target = Number(counter.dataset.target);
+
+        ScrollTrigger.create({
+          trigger: counter,
+          start: "top 85%",
+          once: true,
+
+          onEnter: () => {
+
+            const obj = { value: 0 };
+
+            gsap.to(obj, {
+              value: target,
+              duration: 1.4,
+              ease: "power2.out",
+
+              onUpdate: () => {
+                counter.textContent =
+                  Math.round(obj.value) + "+";
+              }
+            });
+
+          }
+        });
+
+      });
+
+
+      /* Background parallax */
+
+      gsap.to(".technical-bg", {
+        y: 180,
+
+        scrollTrigger: {
+          trigger: "body",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.5
+        }
+      });
+
+
+      /* Active nav */
+
+      const sections = document.querySelectorAll("main section[id]");
+      const navItems = document.querySelectorAll(".nav-links a");
+
+      sections.forEach(section => {
+
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top center",
+          end: "bottom center",
+
+          onEnter: () => updateNav(section.id),
+          onEnterBack: () => updateNav(section.id)
+        });
+
+      });
+
+      function updateNav(id) {
+
+        navItems.forEach(link => {
+
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + id
+          );
+
+        });
+
+      }
+
+    }
+
+
+    /* =========================================================
+       MAGNETIC BUTTONS
+    ========================================================= */
+
+    document.querySelectorAll(".magnetic").forEach(element => {
+
+      element.addEventListener("mousemove", (event) => {
+
+        const rect = element.getBoundingClientRect();
+
+        const x =
+          event.clientX -
+          rect.left -
+          rect.width / 2;
+
+        const y =
+          event.clientY -
+          rect.top -
+          rect.height / 2;
+
+        gsap.to(element, {
+          x: x * .15,
+          y: y * .15,
+          duration: .3,
+          ease: "power2.out"
+        });
+
+      });
+
+      element.addEventListener("mouseleave", () => {
+
+        gsap.to(element, {
+          x: 0,
+          y: 0,
+          duration: .5,
+          ease: "elastic.out(1, .5)"
+        });
+
+      });
+
+    });
+
+
+    /* =========================================================
+       ANIME.JS MICRO INTERACTIONS
+    ========================================================= */
+
+    const availabilityDot =
+      document.querySelector(".availability-dot");
+
+    anime({
+      targets: availabilityDot,
+      scale: [1, 1.35, 1],
+      opacity: [1, .55, 1],
+      duration: 1600,
+      easing: "easeInOutSine",
+      loop: true
+    });
+
+
+    /* =========================================================
+       MOBILE NAV
+    ========================================================= */
+
+    const mobileToggle =
+      document.querySelector("#mobileToggle");
+
+    const nav =
+      document.querySelector("#nav");
+
+    mobileToggle.addEventListener("click", () => {
+
+      nav.classList.toggle("mobile-open");
+
+      mobileToggle.textContent =
+        nav.classList.contains("mobile-open")
+          ? "×"
+          : "☰";
+
+    });
+
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        nav.classList.remove("mobile-open");
+        mobileToggle.textContent = "☰";
+
+      });
+
+    });
+
+
+    /* =========================================================
+       THREE.JS
+       Small mechanical crank + piston study
+    ========================================================= */
+
+    const canvas =
+      document.querySelector("#mechanicalCanvas");
+
+    const scene = new THREE.Scene();
+
+    const camera =
+      new THREE.PerspectiveCamera(
+        42,
+        canvas.clientWidth / canvas.clientHeight,
+        .1,
+        100
+      );
+
+    camera.position.set(5, 3.2, 7);
+
+    const renderer =
+      new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true
+      });
+
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, 2)
+    );
+
+    renderer.setSize(
+      canvas.clientWidth,
+      canvas.clientHeight,
+      false
+    );
+
+    /* Lighting */
+
+    const ambient =
+      new THREE.AmbientLight(
+        0xffffff,
+        1.7
+      );
+
+    scene.add(ambient);
+
+    const light =
+      new THREE.DirectionalLight(
+        0xffffff,
+        2.4
+      );
+
+    light.position.set(4, 7, 6);
+
+    scene.add(light);
+
+
+    /* Main assembly */
+
+    const machine =
+      new THREE.Group();
+
+    scene.add(machine);
+
+
+    /* Cylinder */
+
+    const cylinderMaterial =
+      new THREE.MeshStandardMaterial({
+        color: 0x272a30,
+        roughness: .42,
+        metalness: .72
+      });
+
+    const cylinder =
+      new THREE.Mesh(
+        new THREE.CylinderGeometry(
+          1.25,
+          1.25,
+          2.5,
+          48,
+          1,
+          true
+        ),
+        cylinderMaterial
+      );
+
+    cylinder.rotation.z =
+      Math.PI / 2;
+
+    machine.add(cylinder);
+
+
+    /* Cylinder rings */
+
+    const ringMaterial =
+      new THREE.MeshStandardMaterial({
+        color: 0xff4638,
+        roughness: .32,
+        metalness: .55
+      });
+
+    for (let i = -1; i <= 1; i++) {
+
+      const ring =
+        new THREE.Mesh(
+          new THREE.TorusGeometry(
+            1.25,
+            .055,
+            12,
+            48
+          ),
+          ringMaterial
+        );
+
+      ring.rotation.y =
+        Math.PI / 2;
+
+      ring.position.x =
+        i * .78;
+
+      machine.add(ring);
+
+    }
+
+
+    /* Piston */
+
+    const pistonMaterial =
+      new THREE.MeshStandardMaterial({
+        color: 0xb9bdc2,
+        roughness: .28,
+        metalness: .85
+      });
+
+    const piston =
+      new THREE.Mesh(
+        new THREE.CylinderGeometry(
+          .78,
+          .78,
+          .48,
+          40
+        ),
+        pistonMaterial
+      );
+
+    piston.rotation.z =
+      Math.PI / 2;
+
+    piston.position.x = -.15;
+
+    machine.add(piston);
+
+
+    /* Piston rod */
+
+    const rod =
+      new THREE.Mesh(
+        new THREE.CylinderGeometry(
+          .14,
+          .14,
+          2.2,
+          24
+        ),
+        pistonMaterial
+      );
+
+    rod.rotation.z =
+      Math.PI / 2;
+
+    rod.position.x =
+      -1.1;
+
+    machine.add(rod);
+
+
+    /* Crank wheel */
+
+    const crankMaterial =
+      new THREE.MeshStandardMaterial({
+        color: 0x4d7df3,
+        roughness: .35,
+        metalness: .65
+      });
+
+    const crank =
+      new THREE.Mesh(
+        new THREE.TorusGeometry(
+          1.05,
+          .13,
+          16,
+          48
+        ),
+        crankMaterial
+      );
+
+    crank.rotation.y =
+      Math.PI / 2;
+
+    crank.position.x =
+      -2.15;
+
+    machine.add(crank);
+
+
+    /* Crank hub */
+
+    const hub =
+      new THREE.Mesh(
+        new THREE.CylinderGeometry(
+          .28,
+          .28,
+          .35,
+          32
+        ),
+        ringMaterial
+      );
+
+    hub.rotation.z =
+      Math.PI / 2;
+
+    hub.position.x =
+      -2.15;
+
+    machine.add(hub);
+
+
+    /* Crank arm */
+
+    const arm =
+      new THREE.Mesh(
+        new THREE.BoxGeometry(
+          .18,
+          .95,
+          .18
+        ),
+        crankMaterial
+      );
+
+    arm.position.set(
+      -2.15,
+      .38,
+      0
+    );
+
+    machine.add(arm);
+
+
+    /* Floating technical rings */
+
+    const guideMaterial =
+      new THREE.MeshBasicMaterial({
+        color: 0x151515,
+        transparent: true,
+        opacity: .12
+      });
+
+    const guide =
+      new THREE.Mesh(
+        new THREE.TorusGeometry(
+          2.3,
+          .012,
+          8,
+          80
+        ),
+        guideMaterial
+      );
+
+    guide.rotation.x =
+      Math.PI / 2.2;
+
+    machine.add(guide);
+
+
+    /* Mouse interaction */
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    window.addEventListener("mousemove", (event) => {
+
+      mouseX =
+        (event.clientX / window.innerWidth - .5);
+
+      mouseY =
+        (event.clientY / window.innerHeight - .5);
+
+    });
+
+
+    /* Animation */
+
+    const clock =
+      new THREE.Clock();
+
+    function animateMachine() {
+
+      requestAnimationFrame(
+        animateMachine
+      );
+
+      const elapsed =
+        clock.getElapsedTime();
+
+      const pistonMovement =
+        Math.sin(elapsed * 2.2) * .28;
+
+      piston.position.x =
+        -.15 + pistonMovement;
+
+      rod.position.x =
+        -1.1 + pistonMovement * .65;
+
+      crank.rotation.x =
+        elapsed * 1.1;
+
+      machine.rotation.y +=
+        (
+          mouseX * .35 -
+          machine.rotation.y
+        ) * .025;
+
+      machine.rotation.z +=
+        (
+          mouseY * .15 -
+          machine.rotation.z
+        ) * .025;
+
+      guide.rotation.z =
+        elapsed * .12;
+
+      renderer.render(
+        scene,
+        camera
+      );
+
+    }
+
+    animateMachine();
+
+
+    /* Resize */
+
+    function resizeThree() {
+
+      const width =
+        canvas.clientWidth;
+
+      const height =
+        canvas.clientHeight;
+
+      if (!width || !height) return;
+
+      camera.aspect =
+        width / height;
+
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(
+        width,
+        height,
+        false
+      );
+
+    }
+
+    window.addEventListener(
+      "resize",
+      resizeThree
+    );
+
+    resizeThree();
+
+
+    /* =========================================================
+       PROJECT VISUAL MICRO ANIMATION
+    ========================================================= */
+
+    anime({
+      targets: ".drawing-ring",
+      rotate: "1turn",
+      duration: 18000,
+      easing: "linear",
+      loop: true
+    });
+
+
+    /* =========================================================
+       SMOOTH ANCHOR OFFSET
+    ========================================================= */
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+      link.addEventListener("click", (event) => {
+
+        const targetId =
+          link.getAttribute("href");
+
+        const target =
+          document.querySelector(targetId);
+
+        if (!target) return;
+
+        event.preventDefault();
+
+        lenis.scrollTo(target, {
+          offset: -90,
+          duration: 1.2
+        });
+
+      });
+
+    });
+
+
+    /* =========================================================
+       REFRESH SCROLLTRIGGER AFTER LOAD
+    ========================================================= */
+
+    window.addEventListener("load", () => {
+
+      setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 500);
+
+    });
+
+  </script>
+
+</body>
+</html>
